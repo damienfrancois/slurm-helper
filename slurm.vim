@@ -114,7 +114,7 @@ syn match    	shSlurmOption	contained	'--ntasks=' nextgroup=shSlurmNumber
 syn match    	shSlurmOption	contained	'--network=' nextgroup=shSlurmString
 syn match    	shSlurmOption	contained	'--nice' nextgroup=comment
 syn match    	shSlurmOption	contained	'--nice=' nextgroup=shSlurmNumber
-syn match    	shSlurmOption	contained	'--gpus=' nextgroup=shSlurmNumber
+syn match    	shSlurmOption	contained	'--gpus=' nextgroup=shSlurmTypedNumber
 syn match    	shSlurmOption	contained	'--no-requeue' nextgroup=comment
 syn match 	shSlurmOption	contained	'--ntasks-per-core=' nextgroup=shSlurmNumber
 syn match    	shSlurmOption	contained	'--ntasks-per-socket=' nextgroup=shSlurmNumber
@@ -135,6 +135,7 @@ syn match    	shSlurmOption	contained	'--tmp=' nextgroup=shSlurmString
 syn match    	shSlurmOption	contained	'--uid=' nextgroup=shSlurmString
 syn match    	shSlurmOption	contained	'--nodelist=' nextgroup=shSlurmString
 syn match    	shSlurmOption	contained	'--wckey=' nextgroup=shSlurmString
+syn match    	shSlurmOption	contained	'--gres=' nextgroup=shSlurmStringGres
 syn match    	shSlurmOption	contained	'--wrap=' nextgroup=shSlurmString
 syn match    	shSlurmOption	contained	'hetjob' nextgroup=comment
 syn match 	shSlurmOption	contained	'--exclude=' nextgroup=shSlurmString
@@ -146,6 +147,8 @@ syn match 	shSlurmNodeInfo	contained	'"\?\d\d*\(:\d\d*\)\{,2}"\?' nextgroup=comm
 syn match 	shSlurmDuration	contained	'"\?\d\d*-\d\=\d\(:\d\d\)\{,2}"\?' nextgroup=comment
 syn match 	shSlurmInterval	contained	'\d\d*\(-\d*\)\=' nextgroup=comment
 syn match 	shSlurmString	contained	'[^#]*' nextgroup=comment
+syn match 	shSlurmStringGres	contained   '[a-zA-Z]\+:\([a-zA-Z0-9]\+:\)\?[0-9]\+[kKmMgGtTpP]\?'     nextgroup=comment
+syn match 	shSlurmTypedNumber	contained   '\([a-zA-Z]\+:\)\?[0-9]\+[kKmMgGtTpP]\?'    nextgroup=comment
 syn match 	shSlurmEnv	contained	'\d*L\=S\=' nextgroup=comment
 syn keyword 	shSlurmHint	contained 	 compute_bound memory_bound nomultithread multithread nextgroup=comment
 syn keyword 	shSlurmMode	contained 	 append truncate nextgroup=comment
