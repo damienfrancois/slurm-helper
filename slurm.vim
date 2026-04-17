@@ -67,7 +67,7 @@ endif
 " ===================
 " Slurm SBATCH comments are one liners beginning with #SBATCH and containing
 " the keyword (i.e.SBATCH), one option, and one optional value.
-syn region	shSlurmComment start="^#SBATCH" end="\n" oneline contains=shSlurmKeyword,shSlurmOption,shSlurmValue
+syn region	shSlurmComment start="^#SBATCH" end="\n" oneline contains=shSlurmKeyword,shSlurmOption
 " all shSlurmString are suspect; they probably could be narrowed down to more
 " specific regular expressions. Typical example is --mail-type or --begin
 syn match	shSlurmKeyword	contained	'#SBATCH\s*'
@@ -161,7 +161,6 @@ syn match	shSlurmOption	contained	'--wrap\(=\|\s\+\)' nextgroup=shSlurmString
 syn match	shSlurmOption	contained	'hetjob' nextgroup=comment
 syn match	shSlurmOption	contained	'--exclude\(=\|\s\+\)' nextgroup=shSlurmString
 syn match	shSlurmOption	contained	'-x\s*' nextgroup=shSlurmString
-syn region	shSlurmValue start="=" end="$" contains=shSlurmNoshSlurmEnvdeInfo,shSlurmString,shSlurmMailType,shSlurmIdentifier,shSlurmEnv,shSlurmHint,shSlurmMode,shSlurmPropag,shSlurmInterval,shSlurmDist,shSlurmEmail
 syn match	shSlurmNumber	contained	'\d\d*' nextgroup=comment
 syn match	shSlurmSuffixedNumber	contained	'\d\+[KMGT]\?' nextgroup=comment
 syn match	shSlurmDuration	contained	'"\?\d\d*\(:\d\d\)\{,2}"\?' nextgroup=comment
